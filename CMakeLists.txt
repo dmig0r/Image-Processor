@@ -1,0 +1,45 @@
+add_executable(
+    image_processor
+        src/image_processor.cpp
+        src/image/color.cpp
+        src/image/image.h
+        src/image/image.cpp
+        src/filters/filter.h
+        src/filters/negative.h
+        src/filters/negative.cpp
+        src/filters/grayscale.cpp
+        src/filters/crop.h
+        src/filters/crop.cpp
+        src/filters/matrix_filter.h
+        src/filters/matrix_filter.cpp
+        src/filters/blur.h
+        src/filters/blur.cpp
+        src/filters/sharpening.h
+        src/filters/sharpening.cpp
+        src/filters/edge_detection.cpp
+        src/filters/pudge.cpp
+        src/parser/cmd_parser.h
+        src/parser/cmd_parser.cpp
+        src/controller/filter_factory.h
+        src/controller/filter_factory.cpp
+        src/io/bmp_io.cpp
+)
+
+add_executable(test_image_processor
+        src/test.cpp
+        src/image/color.cpp
+        src/image/image.cpp
+        src/io/bmp_io.cpp
+        src/parser/cmd_parser.cpp
+        src/controller/filter_factory.cpp
+        src/filters/crop.cpp
+        src/filters/grayscale.cpp
+        src/filters/negative.cpp
+        src/filters/matrix_filter.cpp
+        src/filters/blur.cpp
+        src/filters/sharpening.cpp
+        src/filters/edge_detection.cpp
+        src/filters/pudge.cpp
+)
+
+target_link_libraries(test_image_processor contrib_catch_main)
